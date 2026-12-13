@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Rittick Das!</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;overflow:hidden;
+    font-family:system-ui,"Noto Sans Bengali",sans-serif;color:#fff;
+    background:radial-gradient(circle at top,#4b2678 0,#21123f 48%,#100b25 100%)}
+  .stars{position:fixed;inset:0;opacity:.55;background-image:radial-gradient(#fff 1px,transparent 1px);
+    background-size:34px 34px;pointer-events:none}
+  .card{position:relative;width:min(92vw,560px);padding:42px 26px;text-align:center;
+    border:1px solid #ffffff38;border-radius:28px;background:#ffffff12;
+    backdrop-filter:blur(12px);box-shadow:0 24px 80px #0006}
+  .cake{font-size:64px;animation:bob 2s ease-in-out infinite}
+  h1{font-size:clamp(30px,8vw,48px);margin:12px 0;color:#ffd6ef}
+  .date{font-size:18px;letter-spacing:2px;color:#ffe6a8}
+  p{line-height:1.8;color:#f5eafa}
+  button{border:0;border-radius:999px;padding:14px 25px;margin-top:12px;
+    background:linear-gradient(90deg,#ff78b7,#ffc66e);color:#351332;
+    font-weight:800;font-size:16px;cursor:pointer}
+  #surprise{display:none;margin-top:20px;font-size:19px;color:#ffe1f1}
+  .count{font-size:17px;color:#ffe6a8;margin:18px 0}
+  .heart{position:fixed;bottom:-40px;animation:float 7s linear infinite;opacity:.8}
+  @keyframes bob{50%{transform:translateY(-10px) rotate(3deg)}}
+  @keyframes float{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main class="card">
+  <div class="cake">🎂</div>
+  <div class="date">16 • 12 • 2026</div>
+  <h1>Happy Birthday<br>Rittick Das!</h1>
+  <div class="count" id="countdown">তোমার বিশেষ দিনের অপেক্ষায়...</div>
+  <p>আজকের দিনটি হোক আনন্দ, ভালোবাসা, হাসি আর অসংখ্য সুন্দর স্মৃতিতে ভরা।<br>
+  তোমার সব স্বপ্ন পূরণ হোক। শুভ জন্মদিন! 💖</p>
+  <button onclick="showSurprise()">তোমার জন্য একটি সারপ্রাইজ 🎁</button>
+  <div id="surprise">✨ তুমি সত্যিই স্পেশাল! নিজের মতো উজ্জ্বল থেকো, Rittick! ❤️✨</div>
+</main>
+<script>
+const target = new Date("2026-12-16T00:00:00+06:00").getTime();
+function tick(){
+  const d=target-Date.now(), el=document.getElementById("countdown");
+  if(d<=0){el.textContent="আজ তোমার জন্মদিন! শুভ জন্মদিন! 🎉";return;}
+  const days=Math.floor(d/86400000), hrs=Math.floor(d%86400000/3600000),
+        mins=Math.floor(d%3600000/60000), secs=Math.floor(d%60000/1000);
+  el.textContent=`আর ${days} দিন ${hrs} ঘণ্টা ${mins} মিনিট ${secs} সেকেন্ড বাকি`;
+}
+tick();setInterval(tick,1000);
+function showSurprise(){
+  document.getElementById("surprise").style.display="block";
+  for(let i=0;i<45;i++){
+    const s=document.createElement("span");s.className="heart";
+    s.textContent=["💖","🎉","✨","💝"][Math.floor(Math.random()*4)];
+    s.style.left=Math.random()*100+"vw";s.style.animationDelay=Math.random()*2+"s";
+    s.style.fontSize=(18+Math.random()*22)+"px";document.body.appendChild(s);
+    setTimeout(()=>s.remove(),8000);
+  }
+}
+</script>
+</body>
+</html>
